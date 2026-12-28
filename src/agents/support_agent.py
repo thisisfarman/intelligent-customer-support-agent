@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Optional, Any
 
 from dotenv import load_dotenv
-
+import sys
 from langchain.mcp import MCPAdapter
 from langchain_groq import ChatGroq
 from langchain.messages import SystemMessage, ToolMessage
@@ -22,15 +22,15 @@ load_dotenv(BASE_DIR / ".env")
 MCP_CONFIG = {
     "mcpServers": {
         "customer": {
-            "command": "python",
+            "command": sys.executable,
             "args": ["-m", "src.MCP.customer_service_mcp"]
         },
         "policy": {
-            "command": "python",
+            "command": sys.executable,
             "args": ["-m", "src.MCP.policy_mcp"]
         },
         "email": {
-            "command": "python",
+            "command": sys.executable,
             "args": ["-m", "src.MCP.email_mcp"]
         }
     }
