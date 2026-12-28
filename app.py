@@ -3,7 +3,8 @@ import os
 import streamlit as st
 from pathlib import Path
 from dotenv import load_dotenv
-
+import uuid4
+import asyncio
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -41,8 +42,8 @@ st.set_page_config(
 # ---------------- AUTHENTICATION ----------------
 
 def authenticate(username, password):
-    admin_username = os.getenv("ADMIN_USERNAME")
-    admin_password = os.getenv("ADMIN_PASSWORD_HASH")
+    admin_username = st.secrets("ADMIN_USERNAME")
+    admin_password = st.secrets("ADMIN_PASSWORD")
 
     return (
         username.strip() == admin_username
