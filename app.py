@@ -1,14 +1,10 @@
 
 import os
-import asyncio
 import streamlit as st
-
 from pathlib import Path
-from uuid import uuid4
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
-
 load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEYS = [
@@ -27,10 +23,14 @@ for key in SECRET_KEYS:
     if key in st.secrets:
         os.environ[key] = str(st.secrets[key]).strip()
 
+url = os.getenv("SUPABASE_URL", "")
+
+st.write("Supabase URL exists:", bool(url))
+st.write("Starts with https://:", url.startswith("https://"))
+st.write("URL length:", len(url))
+st.write("URL contains spaces:", " " in url)
+
 from src.agents.support_agent import run_agent, resume_agent
-st.write("URL starts correctly:", os.getenv("SUPABASE_URL", "").startswith("https://"))
-BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env", override=True)
 st.set_page_config(
     page_title="Company AI Assistant",
     page_icon="🤖",
