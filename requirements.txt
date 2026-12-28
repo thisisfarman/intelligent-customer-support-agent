@@ -1,0 +1,9 @@
+
+langchain
+langgraph
+langchain[mcp]
+langchain-groq
+mcp
+python-dotenv
+streamlit
+supabase
