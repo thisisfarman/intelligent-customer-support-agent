@@ -3,7 +3,7 @@ import os
 import streamlit as st
 from pathlib import Path
 from dotenv import load_dotenv
-import uuid4
+from uuid import uuid4
 import asyncio
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
