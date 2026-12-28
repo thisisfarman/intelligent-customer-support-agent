@@ -2,9 +2,7 @@ streamlit
 bcrypt
 python-dotenv
 supabase
-langchain
+langchain[mcp]==1.7.0
 langgraph
 langchain-groq
-langchain-mcp-adapters
-mcp
-fastmcp
+mcp==2.3.0
