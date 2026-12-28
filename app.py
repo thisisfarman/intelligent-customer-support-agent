@@ -42,14 +42,13 @@ st.set_page_config(
 # ---------------- AUTHENTICATION ----------------
 
 def authenticate(username, password):
-    admin_username = st.secrets("ADMIN_USERNAME")
-    admin_password = st.secrets("ADMIN_PASSWORD")
+    admin_username = st.secrets["ADMIN_USERNAME"]
+    admin_password = st.secrets["ADMIN_PASSWORD"]
 
     return (
         username.strip() == admin_username
         and password == admin_password
     )
-    
     
 def get_approval_message(result):
     approval = result.get("approval_result", {})
