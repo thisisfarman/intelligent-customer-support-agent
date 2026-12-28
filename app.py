@@ -1,17 +1,33 @@
 
 import os
 import asyncio
-import bcrypt
 import streamlit as st
 
-from dotenv import load_dotenv
-from uuid import uuid4
 from pathlib import Path
-from src.agents.support_agent import run_agent, resume_agent
+from uuid import uuid4
+from dotenv import load_dotenv
 
-load_dotenv()
-st.write("Secret exists:", "SUPABASE_URL" in st.secrets)
-st.write("Environment variable exists:", bool(os.getenv("SUPABASE_URL")))
+BASE_DIR = Path(__file__).resolve().parent
+
+load_dotenv(BASE_DIR / ".env")
+
+SECRET_KEYS = [
+    "GROQ_API_KEY",
+    "SUPABASE_URL",
+    "SUPABASE_KEY",
+    "SMTP_HOST",
+    "SMTP_PORT",
+    "SMTP_EMAIL",
+    "SMTP_APP_PASSWORD",
+    "ADMIN_USERNAME",
+    "ADMIN_PASSWORD_HASH",
+]
+
+for key in SECRET_KEYS:
+    if key in st.secrets:
+        os.environ[key] = str(st.secrets[key]).strip()
+
+from src.agents.support_agent import run_agent, resume_agent
 st.write("URL starts correctly:", os.getenv("SUPABASE_URL", "").startswith("https://"))
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env", override=True)
