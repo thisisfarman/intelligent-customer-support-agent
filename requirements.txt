@@ -1,9 +1,9 @@
-
+streamlit
+bcrypt
+python-dotenv
+supabase
 langchain
 langgraph
-langchain[mcp]
 langchain-groq
+langchain-mcp-adapters
 mcp
-python-dotenv
-streamlit
-supabase
