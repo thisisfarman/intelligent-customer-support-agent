@@ -10,6 +10,9 @@ from pathlib import Path
 from src.agents.support_agent import run_agent, resume_agent
 
 load_dotenv()
+st.write("Secret exists:", "SUPABASE_URL" in st.secrets)
+st.write("Environment variable exists:", bool(os.getenv("SUPABASE_URL")))
+st.write("URL starts correctly:", os.getenv("SUPABASE_URL", "").startswith("https://"))
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env", override=True)
 st.set_page_config(
