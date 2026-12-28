@@ -5,6 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from uuid import uuid4
 import asyncio
+
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -17,19 +18,12 @@ SECRET_KEYS = [
     "SMTP_EMAIL",
     "SMTP_APP_PASSWORD",
     "ADMIN_USERNAME",
-    "ADMIN_PASSWORD_HASH",
+    "ADMIN_PASSWORD",
 ]
 
 for key in SECRET_KEYS:
     if key in st.secrets:
         os.environ[key] = str(st.secrets[key]).strip()
-
-url = os.getenv("SUPABASE_URL", "")
-
-st.write("Supabase URL exists:", bool(url))
-st.write("Starts with https://:", url.startswith("https://"))
-st.write("URL length:", len(url))
-st.write("URL contains spaces:", " " in url)
 
 from src.agents.support_agent import run_agent, resume_agent
 st.set_page_config(

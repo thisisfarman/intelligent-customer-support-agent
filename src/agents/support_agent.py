@@ -1,6 +1,7 @@
 
 import json
 import hashlib
+import os
 
 from pathlib import Path
 from typing import Optional, Any
@@ -23,7 +24,11 @@ MCP_CONFIG = {
     "mcpServers": {
         "customer": {
             "command": sys.executable,
-            "args": ["-m", "src.MCP.customer_service_mcp"]
+            "args": ["-m", "src.MCP.customer_service_mcp"],
+            "env": {
+                "SUPABASE_URL": os.environ["SUPABASE_URL"],
+                "SUPABASE_KEY": os.environ["SUPABASE_KEY"]
+            }
         },
         "policy": {
             "command": sys.executable,
@@ -31,7 +36,15 @@ MCP_CONFIG = {
         },
         "email": {
             "command": sys.executable,
-            "args": ["-m", "src.MCP.email_mcp"]
+            "args": ["-m", "src.MCP.email_mcp"],
+            "env": {
+                "SUPABASE_URL": os.environ["SUPABASE_URL"],
+                "SUPABASE_KEY": os.environ["SUPABASE_KEY"],
+                "SMTP_HOST": os.environ["SMTP_HOST"],
+                "SMTP_PORT": os.environ["SMTP_PORT"],
+                "SMTP_EMAIL": os.environ["SMTP_EMAIL"],
+                "SMTP_APP_PASSWORD": os.environ["SMTP_APP_PASSWORD"]
+            }
         }
     }
 }
